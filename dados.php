@@ -1,24 +1,16 @@
 <?php
 session_start();
 
-// 1. Proteção de Login
+
 if (!isset($_SESSION['usuario'])) {
     header("Location: index.php");
     exit;
 }
 
-// Garante que a estrutura de dados 'pessoais' exista
+
 if (!isset($_SESSION['dados']['pessoais'])) {
     $_SESSION['dados']['pessoais'] = [];
 }
-
-/* // 2. BLOCO REMOVIDO: Este era o código que impedia o botão "Voltar" de funcionar.
-// if (isset($_POST['proximo']) === false && !empty($_SESSION['dados']['pessoais'])) {
-//     header("Location: endereco.php");
-//     exit;
-// }
-// Ao remover, se o usuário voltar, ele permanece aqui e pode editar.
-*/
 
 $erro = '';
 
@@ -26,19 +18,19 @@ if (isset($_POST['proximo'])) {
     if (empty($_POST['nome']) || empty($_POST['cpf'])) {
         $erro = "Por favor, preencha todos os campos obrigatórios.";
     } else {
-        // Salva os dados na sessão
+ 
         $_SESSION['dados']['pessoais'] = [
             'nome' => trim($_POST['nome']),
             'cpf' => trim($_POST['cpf'])
         ];
         
-        // 3. Redireciona para a próxima etapa APENAS APÓS O SUBMIT
+  
         header("Location: endereco.php");
         exit;
     }
 }
 
-// Inicialização segura de variáveis
+
 $nome = $_SESSION['dados']['pessoais']['nome'] ?? '';
 $cpf = $_SESSION['dados']['pessoais']['cpf'] ?? '';
 ?>
