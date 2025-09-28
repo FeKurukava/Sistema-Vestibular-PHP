@@ -1,0 +1,140 @@
+/* Importação da fonte Google Fonts: Poppins (moderna e legível) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* Variáveis CSS para facilitar a manutenção */
+:root {
+    --cor-principal: #3a3f58; /* Azul escuro/roxo para texto e detalhes */
+    --cor-secundaria: #ff6f61; /* Cor de destaque (vermelho/coral) */
+    --cor-fundo-cartao: rgba(255, 255, 255, 0.95); /* Branco com leve transparência */
+    --sombra-suave: 0 10px 30px rgba(0, 0, 0, 0.2);
+    --sombra-texto: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------------------------------------------------- */
+/* ESTILOS GERAIS: Fundo e Tipografia */
+/* ---------------------------------------------------- */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--cor-principal);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Configuração do Fundo Psicodélico */
+    background-image: url('https://img.freepik.com/vetores-gratis/fundo-colorido-psicodelico-desenhado-a-mao_23-2149075812.jpg');
+    background-size: cover;
+    background-attachment: fixed; /* Mantém o fundo fixo ao rolar */
+    background-position: center center;
+}
+
+/* ---------------------------------------------------- */
+/* ESTILO DO CONTAINER/CARTÃO (Moderno e Sofisticado) */
+/* ---------------------------------------------------- */
+
+.container {
+    width: 90%;
+    max-width: 500px; /* Limita a largura para melhor leitura */
+    background-color: var(--cor-fundo-cartao);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--sombra-suave); /* Sombra 3D suave */
+    backdrop-filter: blur(5px); /* Efeito de vidro (funciona em navegadores modernos) */
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    color: var(--cor-secundaria);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+    text-shadow: var(--sombra-texto);
+}
+
+/* ---------------------------------------------------- */
+/* ESTILO DOS CAMPOS DE FORMULÁRIO */
+/* ---------------------------------------------------- */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="radio"] {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 0 0 3px rgba(255, 111, 97, 0.2);
+    outline: none;
+}
+
+/* Estilo para a mensagem de erro (já usada no PHP) */
+p[style*="color:red;"] {
+    color: var(--cor-secundaria) !important;
+    font-weight: 600;
+    text-align: center;
+    margin-top: -10px;
+}
+
+/* ---------------------------------------------------- */
+/* ESTILO DOS BOTÕES E LINKS */
+/* ---------------------------------------------------- */
+
+button[type="submit"] {
+    background-color: var(--cor-principal);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+    background-color: #555b7c; /* Cor mais clara no hover */
+    transform: translateY(-2px);
+}
+
+/* Estilo para o link "Voltar" e "Sair" */
+a {
+    color: var(--cor-principal);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--cor-secundaria);
+    text-decoration: underline;
+}
+
+/* Estilo para agrupar links e botões na mesma linha (Voltar/Próxima Etapa) */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
